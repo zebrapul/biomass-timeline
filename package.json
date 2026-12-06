@@ -1,0 +1,13 @@
+{
+  "name": "biomass-timeline-versions",
+  "private": true,
+  "description": "Builds the archived explorer versions (archive/*.jsx) into pages under versions/ for GitHub Pages",
+  "scripts": {
+    "build:versions": "node scripts/build_versions.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

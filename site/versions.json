@@ -1,0 +1,42 @@
+{
+  "current": {
+    "number": 5,
+    "title": "Earth's biomass through time, by kingdom",
+    "made": "December 2026",
+    "summary": "Rebuilt with a range and a basis for every value, Monte Carlo totals, and two new eras (the Last Glacial Maximum and 1850) to separate climate from land use."
+  },
+  "previous": [
+    {
+      "id": "v1",
+      "number": 1,
+      "title": "Biomass Through Time",
+      "source": "archive/v1-biomass-through-time.jsx",
+      "what": "The first timeline: total biomass at each era from the Archean to the present, with a breakdown by broad group and illustrative numbers.",
+      "corrected": "No uncertainty was shown, the Carboniferous was drawn as a peak (coal records carbon buried over millions of years, not standing biomass), and the deep underground biosphere was missing."
+    },
+    {
+      "id": "v2",
+      "number": 2,
+      "title": "Biomass Through Time (revised)",
+      "source": "archive/v2-biomass-through-time.jsx",
+      "what": "A revision of version 1 after a critique: a confidence tier for each era, no Carboniferous peak, the deep biosphere added from McMahon & Parnell 2018, and Erb et al. 2018's potential vegetation as the baseline before farming.",
+      "corrected": "The deep biosphere was held at its modern size, about 70 Gt C, in every era, which put totals before land plants far too high."
+    },
+    {
+      "id": "v3",
+      "number": 3,
+      "title": "A Taxonomic Census",
+      "source": "archive/v3-biomass-taxonomy-explorer.jsx",
+      "what": "A snapshot of today rather than a timeline: biomass by kingdom and subgroup, with each kingdom's stated uncertainty, from Bar-On et al. 2018 and later studies of marine life, wild mammals and land arthropods.",
+      "corrected": "The deep underground biosphere took Bar-On et al.'s value alone. The current version gives it a wide range to allow for the lower estimate of Magnabosco et al. 2018."
+    },
+    {
+      "id": "v4",
+      "number": 4,
+      "title": "3.5 Billion Years of Life",
+      "source": "archive/v4-biomass-time-taxonomy.jsx",
+      "what": "The kingdom breakdown of version 3 carried back through every era, adding studies on Carboniferous forests, flowering plants and the loss of large mammals.",
+      "corrected": "The deep biosphere was still about 70 Gt C in every era, so totals before land plants were 5 to 13 times too high. There were no Last Glacial Maximum or 1850 eras, Late Cretaceous plants were set lower, and a 2025 fossil-forest review was cited under the wrong first author."
+    }
+  ]
+}
