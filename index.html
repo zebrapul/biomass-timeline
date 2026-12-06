@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earth's biomass through time, by kingdom</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Estimates of Earth's living biomass by kingdom from the Archean to the present, with uncertainty ranges and sources.">
+<meta name="description" content="Interactive estimates of how much living matter Earth has held from 3.5 billion years ago to today, which groups of life held it, and how much humans have changed it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Earth's biomass through time, by kingdom">
+<meta property="og:description" content="How much living matter Earth has held from 3.5 billion years ago to today, which groups of life held it, and how much humans have changed it.">
+<meta property="og:url" content="https://zebrapul.github.io/biomass-timeline/">
+<meta property="og:image" content="https://zebrapul.github.io/biomass-timeline/figures/biomass_through_time_summary.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--color-fg:#1f2328;--color-fg-muted:#59636e;--color-bg:#ffffff;--color-panel:#f6f8fa;--color-border-line:#d1d9e0;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
@@ -16,6 +22,10 @@
 --cds-chart-grid:#262c34;--cds-text-secondary:#9198a1;--cds-surface-popover:#151b23;--cds-border:#30363d;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);--link:#4493f8;
 --tier-census:#deebf7;--tier-reconstruction:#9ecae1;--tier-order:#4292c6;--tier-speculative:#2f7ab9}}
 .bm-tw .bm-table{min-width:620px}
+.site-intro{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg) 20px;margin:var(--cds-gap-lg) 0 var(--cds-gap-xl)}
+.site-intro li{margin-bottom:6px}
+.site-jump{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:0}
+.site-made{margin-top:var(--cds-gap-xl)}
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
 .site{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
 .site a{color:var(--link)}
@@ -93,6 +103,29 @@ window.dash = (function () {
 <p class="bm-lede">Living things on Earth now hold about <b data-draw="tot" data-source="biomass_totals" data-field="total_mid" data-where="era_id=present" data-e="present">—</b> Gt C, roughly half the <b data-draw="tot" data-source="biomass_totals" data-field="total_mid" data-where="era_id=preag" data-e="preag">—</b> Gt C held before farming began. Before land plants, a far smaller biosphere lived mostly underground.</p>
 <p class="bm-s">Gt C is billions of tonnes of carbon in living tissue. Every value is a range. Only the present is a census; ice-age and historical values are reconstructions, and deep-time values are order-of-magnitude estimates.</p>
 </header>
+<section id="site-intro" class="site-intro">
+<h2>About this explorer</h2>
+<p>This page estimates how much living matter Earth has held at ten points in its history, from about 3.5 billion years ago to today, and which groups of life held it: land plants, bacteria and archaea at the surface and deep underground, fungi, protists and algae, and animals on land and at sea. It was built to look at one question: has the amount of life on Earth changed over human history, and if so, are humans the cause?</p>
+
+<h3>What it shows</h3>
+<ul>
+<li><b>Deep time.</b> For most of Earth's history, life was microbial, small in total and mostly underground. The largest change came when forests spread across the land in the Devonian, about 380 million years ago. Since then, land plants have held most of the world's biomass.</li>
+<li><b>The end of the last ice age.</b> Between about 21,000 and 10,000 years ago, plant biomass rose by an estimated 272 Gt C (95% range 37 to 513) as the climate warmed and CO₂ rose.</li>
+<li><b>Since farming began.</b> Plant biomass has since fallen by about 469 Gt C (95% range 297 to 672), through clearing for crops and pasture, grazing and the use of forests. About three-fifths of that fall (59%, range 15 to 95%) came before 1850.</li>
+<li><b>Animals.</b> Animals are a small share of the total, but wild animals have fallen steeply. Wild land mammals now weigh about 22 million tonnes, against 630 million for livestock and 390 million for people, and exploited fish stocks had fallen to about half their earlier size by the 1990s.</li>
+</ul>
+
+<h3>Is the change caused by humans?</h3>
+<p>On these estimates, the rise at the end of the ice age was natural and the fall since farming began is the effect of land use. That conclusion rests partly on the method: the "before farming" baseline is the vegetation that today's climate would carry without land use (Erb et al. 2018), so the gap between it and today's vegetation measures land use by design. Natural shifts in climate over the last 10,000 years are not separated out, the ranges are wide, and Erb et al. describe the gap as only a rough proxy for what was lost.</p>
+
+<h3>How to read it</h3>
+<ul>
+<li>Dots mark the median and bars the 95% range. The totals chart uses a log scale, on which each gridline is ten times the one before.</li>
+<li>Colour shows confidence: <i>Census</i> (present-day measurements), <i>Reconstruction</i> (models and data for a specific past state), <i>Order of magnitude</i> (fossil and rock proxies) and <i>Speculative</i> (little more than bounds).</li>
+<li>Click an era in the first chart, or pick one from the menu, to see what it held. The tables give each group's basis (a published estimate, a value derived from published numbers, or a bounded judgement) and its sources.</li>
+</ul>
+<p class="site-jump">Jump to: <a href="#bm-totals">Totals by era</a> · <a href="#bm-era">Inside one era</a> · <a href="#bm-mix">Who held the biomass</a> · <a href="#bm-human">Human history</a> · <a href="#site-made">How this was made</a> · <a href="#bm-sources">Sources</a></p>
+</section>
 
 <section id="bm-totals">
 <h2>Total biomass in each era</h2>
@@ -164,6 +197,12 @@ window.dash = (function () {
 <p>Confidence tiers: Census is a present-day compilation of measurements; Reconstruction rests on models and data for a specific past state; Order of magnitude rests on proxies such as fossils and rock composition; Speculative is little more than bounds.</p>
 </details>
 
+<section id="site-made" class="site-made">
+<h2>How this was made</h2>
+<p>This explorer is an independent synthesis, not a peer-reviewed study. It was compiled in December 2026 by zebrapul, working with Claude, Anthropic's AI model, as part of a research project on how Earth's biomass has changed. The values come from 21 published studies, listed below with what each was used for and how closely it was read. Where no paper gives a number for an era and group, a judgement within limits set by the cited papers fills the gap and is labelled as such. The ranges are combined by Monte Carlo simulation, as described above under "How the estimates were built".</p>
+<p>Biomass here means the carbon held in organisms themselves. Soil organic matter, peat, leaf litter and fossil fuels are not counted.</p>
+<p>The data, code and full method are in the <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a> on GitHub, where corrections and suggestions can be raised as issues.</p>
+</section>
 <section id="bm-sources">
 <h2>Sources</h2>
 <div class="bm-tw"><table class="bm-table" id="bm-src" data-source="biomass_sources" data-row-key="key"><thead><tr><th data-field="citation">Paper</th><th data-field="used_for">Used for</th><th data-field="read">How it was read</th></tr></thead><tbody data-draw="sources-table"></tbody></table></div>
@@ -292,7 +331,7 @@ dash.draw('sources-table',tb=>{const d=B.ok(tb,'biomass_sources');if(!d)return;B
 })();
 </script>
 <footer class="site-foot">
-<p>Estimates compiled with Claude (Anthropic) in December 2026 from the published sources listed above; many deep-time values are bounded judgements rather than published numbers. Data, code and the full method are in the <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
+<p>Earth's biomass through time, compiled December 2026. Data, code and method: <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
 <p>Data, figure and text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/zebrapul/biomass-timeline/blob/main/LICENSE">MIT</a>. Please also cite the original papers for any values you reuse.</p>
 </footer>
 </div>
