@@ -45,6 +45,8 @@ scripts/
   build_biomass_data.py       the estimate table, Monte Carlo totals, CSVs and explorer data files
   make_summary_figure.py      the three-panel summary figure
   build_site.py               makes index.html from explorer/index.html
+site/
+  intro.html, about.html      the introduction and "How this was made" text added to the site page
 data/
   biomass_estimates_by_era_and_group.csv   low / central / high per era and group, with basis and sources
   biomass_totals_by_era.csv                Monte Carlo totals, plant and deep-biosphere shares
@@ -81,6 +83,7 @@ The explorer was first built as a claude.ai Data artifact (`explorer/index.html`
 - d3 v7.9.2, kept in `vendor/` so the page loads nothing from other sites;
 - a small stand-in for `dash` that reads `explorer/data/*.json` and redraws the charts on load and on resize;
 - light and dark colour schemes that follow the reader's system setting (the confidence-tier colours are reversed in dark mode so the census era stays the most prominent);
+- an introduction (`site/intro.html`) and a note on how the estimates were made (`site/about.html`), which only appear on the GitHub Pages version;
 - a footer linking back to this repository.
 
 GitHub Pages serves the `main` branch from the repository root. After changing the estimate, run `build_biomass_data.py` and then `build_site.py`, and commit the regenerated files; the live page updates a minute or two after the push. To view it locally, run `python -m http.server` in the repository root and open http://localhost:8000 (opening `index.html` directly from disk will not load the data).

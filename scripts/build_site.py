@@ -6,7 +6,9 @@ tokens. This script wraps that same page with:
   - d3 v7, vendored in vendor/ (ISC licence, vendor/d3-LICENSE.txt);
   - a small stand-in for `dash` that loads explorer/data/*.json and reruns the drawings
     on load and on resize;
-  - light and dark values for the design tokens the page uses.
+  - light and dark values for the design tokens the page uses;
+  - the introduction (site/intro.html, after the page header) and the note on how the
+    estimates were made (site/about.html, before the sources). Edit those files to change the text.
 
 Run from anywhere after editing explorer/index.html:  python scripts/build_site.py
 """
@@ -22,7 +24,13 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earth's biomass through time, by kingdom</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Estimates of Earth's living biomass by kingdom from the Archean to the present, with uncertainty ranges and sources.">
+<meta name="description" content="Interactive estimates of how much living matter Earth has held from 3.5 billion years ago to today, which groups of life held it, and how much humans have changed it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Earth's biomass through time, by kingdom">
+<meta property="og:description" content="How much living matter Earth has held from 3.5 billion years ago to today, which groups of life held it, and how much humans have changed it.">
+<meta property="og:url" content="https://zebrapul.github.io/biomass-timeline/">
+<meta property="og:image" content="https://zebrapul.github.io/biomass-timeline/figures/biomass_through_time_summary.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--color-fg:#1f2328;--color-fg-muted:#59636e;--color-bg:#ffffff;--color-panel:#f6f8fa;--color-border-line:#d1d9e0;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
@@ -33,6 +41,10 @@ HEAD = """<!DOCTYPE html>
 --cds-chart-grid:#262c34;--cds-text-secondary:#9198a1;--cds-surface-popover:#151b23;--cds-border:#30363d;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);--link:#4493f8;
 --tier-census:#deebf7;--tier-reconstruction:#9ecae1;--tier-order:#4292c6;--tier-speculative:#2f7ab9}}
 .bm-tw .bm-table{min-width:620px}
+.site-intro{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg) 20px;margin:var(--cds-gap-lg) 0 var(--cds-gap-xl)}
+.site-intro li{margin-bottom:6px}
+.site-jump{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:0}
+.site-made{margin-top:var(--cds-gap-xl)}
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
 .site{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
 .site a{color:var(--link)}
@@ -75,7 +87,7 @@ window.dash = (function () {
 
 FOOT = """
 <footer class="site-foot">
-<p>Estimates compiled with Claude (Anthropic) in December 2026 from the published sources listed above; many deep-time values are bounded judgements rather than published numbers. Data, code and the full method are in the <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
+<p>Earth's biomass through time, compiled December 2026. Data, code and method: <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
 <p>Data, figure and text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/zebrapul/biomass-timeline/blob/main/LICENSE">MIT</a>. Please also cite the original papers for any values you reuse.</p>
 </footer>
 </div>
@@ -106,6 +118,12 @@ def main():
         if old not in page:
             raise SystemExit(f"explorer/index.html no longer contains {old!r}: update REPLACEMENTS")
         page = page.replace(old, new)
+    for anchor, fragment, where in [("</header>", "site/intro.html", "after"),
+                                    ('<section id="bm-sources"', "site/about.html", "before")]:
+        if page.count(anchor) != 1:
+            raise SystemExit(f"explorer/index.html should contain {anchor!r} exactly once")
+        text = (ROOT / fragment).read_text(encoding="utf-8").strip()
+        page = page.replace(anchor, anchor + "\n" + text if where == "after" else text + "\n" + anchor)
     body = "\n".join(line for line in page.splitlines()
                      if not line.startswith('<meta name="dash-one-writer"')
                      and not line.startswith('<meta name="dash-form"'))
