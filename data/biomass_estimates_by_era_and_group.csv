@@ -1,0 +1,71 @@
+era_id,era,when,years_bp,tier,group,group_label,low,central,high,basis,sources
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,plants,Land plants,0.0,0.0,0.0,-,
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,surf_mic,Surface bacteria & archaea,0.3,1.0,4.0,J,McMahon2018;Lotem2025;Crockford2023
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,deep,Deep-subsurface bacteria & archaea,1.0,5.0,25.0,J,McMahon2018
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,fungi,Fungi,0.0,0.0,0.0,-,
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,protists,Protists & algae,0.0,0.0,0.0,-,
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,anim_mar,Marine animals,0.0,0.0,0.0,-,
+archean,Archean,~3.5 billion years ago,3500000000.0,Speculative,anim_land,Land animals,0.0,0.0,0.0,-,
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,plants,Land plants,0.0,0.0,0.0,-,
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,surf_mic,Surface bacteria & archaea,2.0,4.0,8.5,D,McMahon2018
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,deep,Deep-subsurface bacteria & archaea,7.0,14.0,30.0,D,McMahon2018
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,fungi,Fungi,0.01,0.05,0.3,J,
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,protists,Protists & algae,0.1,0.5,1.5,J,Crockford2023
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,anim_mar,Marine animals,0.0,0.0,0.0,-,
+proterozoic,Late Proterozoic,~800 million years ago,800000000.0,Speculative,anim_land,Land animals,0.0,0.0,0.0,-,
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,plants,Land plants,0.0,0.0,0.0,-,
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,surf_mic,Surface bacteria & archaea,2.0,4.0,8.5,D,McMahon2018
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,deep,Deep-subsurface bacteria & archaea,7.0,14.0,30.0,D,McMahon2018
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,fungi,Fungi,0.02,0.1,0.5,J,
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,protists,Protists & algae,0.3,0.8,2.0,J,Crockford2023
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,anim_mar,Marine animals,0.05,0.2,0.6,J,Singh2025;BarOn2018
+cambrian,Cambrian,~500 million years ago,500000000.0,Order of magnitude,anim_land,Land animals,0.0,0.0,0.0,-,
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,plants,Land plants,50.0,150.0,400.0,J,Liu2025;Gurung2022
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,surf_mic,Surface bacteria & archaea,3.0,6.0,12.0,J,McMahon2018;BarOn2018
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,fungi,Fungi,1.0,3.0,10.0,J,BarOn2018
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,protists,Protists & algae,0.5,1.0,3.0,J,BarOn2018
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,anim_mar,Marine animals,0.2,0.6,1.5,J,Singh2025
+devonian,Late Devonian,~380 million years ago,380000000.0,Order of magnitude,anim_land,Land animals,0.002,0.01,0.05,J,
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,plants,Land plants,300.0,550.0,1000.0,J,Beerling2000;Gurung2022;Liu2025
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,surf_mic,Surface bacteria & archaea,5.0,8.0,15.0,J,BarOn2018
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,fungi,Fungi,3.0,8.0,20.0,J,BarOn2018
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,protists,Protists & algae,0.5,1.0,3.0,J,BarOn2018
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,anim_mar,Marine animals,0.3,0.8,2.0,J,Singh2025
+carboniferous,Late Carboniferous,~310 million years ago,310000000.0,Order of magnitude,anim_land,Land animals,0.01,0.05,0.2,J,
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,plants,Land plants,500.0,850.0,1400.0,J,Gurung2022;Boyce2012
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,surf_mic,Surface bacteria & archaea,6.0,10.0,20.0,J,BarOn2018
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,fungi,Fungi,5.0,12.0,30.0,J,BarOn2018
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,protists,Protists & algae,1.0,3.0,6.0,J,BarOnMilo2019
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,anim_mar,Marine animals,0.6,1.5,3.0,J,Singh2025;BarOn2018
+cretaceous,Late Cretaceous,~70 million years ago,70000000.0,Order of magnitude,anim_land,Land animals,0.15,0.4,1.0,J,BarOn2018
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,plants,Land plants,500.0,650.0,830.0,D,Erb2018;Oishi2013;Ciais2012
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,surf_mic,Surface bacteria & archaea,4.0,8.0,16.0,J,BarOn2018
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,fungi,Fungi,4.0,9.0,25.0,J,BarOn2018
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,protists,Protists & algae,1.5,3.5,10.0,J,BarOn2018
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,anim_mar,Marine animals,1.0,1.8,3.5,J,Hatton2021;Bianchi2021
+lgm,Last Glacial Maximum,"~21,000 years ago",21000.0,Reconstruction,anim_land,Land animals,0.2,0.45,1.2,J,BarOn2018;Bergman2023;Barnosky2008
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,plants,Land plants,770.0,920.0,1110.0,P,Erb2018;Elhacham2020
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,surf_mic,Surface bacteria & archaea,5.0,10.0,20.0,J,BarOn2018
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,fungi,Fungi,5.0,13.0,35.0,J,BarOn2018
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,protists,Protists & algae,1.5,4.0,10.0,J,BarOn2018
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,anim_mar,Marine animals,1.0,1.8,3.5,D,Hatton2021;Bianchi2021;BarOn2018
+preag,Before farming,"~10,000 years ago",10000.0,Reconstruction,anim_land,Land animals,0.2,0.45,1.2,J,BarOn2018;Bergman2023
+y1850,Pre-industrial,~1850,175.0,Reconstruction,plants,Land plants,495.0,650.0,805.0,D,Erb2018
+y1850,Pre-industrial,~1850,175.0,Reconstruction,surf_mic,Surface bacteria & archaea,5.0,9.5,20.0,J,BarOn2018
+y1850,Pre-industrial,~1850,175.0,Reconstruction,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+y1850,Pre-industrial,~1850,175.0,Reconstruction,fungi,Fungi,4.0,12.0,34.0,J,BarOn2018
+y1850,Pre-industrial,~1850,175.0,Reconstruction,protists,Protists & algae,1.5,4.0,10.0,J,BarOn2018
+y1850,Pre-industrial,~1850,175.0,Reconstruction,anim_mar,Marine animals,1.0,1.75,3.5,J,Hatton2021
+y1850,Pre-industrial,~1850,175.0,Reconstruction,anim_land,Land animals,0.2,0.45,1.2,J,BarOn2018
+present,Present,~2020,0.0,Census,plants,Land plants,380.0,450.0,536.0,P,Erb2018;BarOn2018
+present,Present,~2020,0.0,Census,surf_mic,Surface bacteria & archaea,4.0,9.0,20.0,P,BarOn2018
+present,Present,~2020,0.0,Census,deep,Deep-subsurface bacteria & archaea,12.0,30.0,70.0,J,BarOn2018;Magnabosco2018;Kallmeyer2012
+present,Present,~2020,0.0,Census,fungi,Fungi,4.0,12.0,36.0,P,BarOn2018
+present,Present,~2020,0.0,Census,protists,Protists & algae,1.0,4.0,16.0,P,BarOn2018
+present,Present,~2020,0.0,Census,anim_mar,Marine animals,0.5,1.5,4.5,P,BarOn2018;BarOnMilo2019
+present,Present,~2020,0.0,Census,anim_land,Land animals,0.25,0.5,1.0,P,BarOn2018;Greenspoon2023

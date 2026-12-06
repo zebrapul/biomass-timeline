@@ -1,0 +1,6 @@
+step,label,driver,unit,low,mid,high
+lgm_preag,End of the ice age (21 ka to 10 ka),Mostly climate and CO2,Gt C,37.0,272.0,513.0
+preag_y1850,Farming era to 1850,Land use,Gt C,-517.0,-276.0,-54.0
+y1850_present,1850 to 2020,Land use,Gt C,-370.0,-196.0,-22.0
+preag_present,Since farming began,Land use,Gt C,-672.0,-469.0,-297.0
+share_before_1850,Share of the farming-era plant loss that came before 1850,Land use,%,15.0,59.0,95.0
