@@ -63,6 +63,7 @@ body{margin:0;background:#0a0f0d}
 .ver-bar a{color:#9fd8b2}
 .ver-top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .ver-tag{font-weight:600}
+.ver-date{color:#c6d3cb}
 .ver-flag{background:#5a3b12;color:#ffd9a3;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600}
 .ver-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:2px}
 .ver-nav .off{color:#6f8178}
@@ -80,7 +81,7 @@ for (const [i, v] of versions.entries()) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Version ${v.number}: ${esc(v.title)} · Earth's biomass through time (superseded)</title>
+<title>Version ${v.number}: ${esc(v.title)} (${esc(v.made)}) · Earth's biomass through time (superseded)</title>
 <meta name="description" content="An earlier, superseded version of the explorer of Earth's biomass through time, kept as a record.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
@@ -89,7 +90,7 @@ for (const [i, v] of versions.entries()) {
 <body>
 <nav class="ver-bar" aria-label="Versions">
 <div class="ver-in">
-<div class="ver-top"><span class="ver-tag">Version ${v.number} of ${total}: ${esc(v.title)}</span><span class="ver-flag">Superseded</span><a href="../../">Go to the current version</a></div>
+<div class="ver-top"><span class="ver-tag">Version ${v.number} of ${total}: ${esc(v.title)}</span><span class="ver-date">${esc(v.made)}</span><span class="ver-flag">Superseded</span><a href="../../">Go to the current version</a></div>
 <div class="ver-nav">${prevLink}${nextLink}<a href="../../#site-versions">All versions</a><a href="${REPO}/blob/main/${v.source}">Source code</a></div>
 <details><summary>About this version</summary>
 <p>${esc(v.what)}</p>

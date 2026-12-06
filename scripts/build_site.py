@@ -130,10 +130,10 @@ def versions_section():
         e = {k: html.escape(str(x)) for k, x in v.items()}
         items.append(
             f'<li><a href="versions/{e["id"]}/"><b>Version {e["number"]}: {e["title"]}</b></a>'
-            f' <span class="site-ver-src">(<a href="{repo}{e["source"]}">source</a>)</span>'
+            f' <span class="site-ver-src">· {e["made"]} · <a href="{repo}{e["source"]}">source</a></span>'
             f'<br>{e["what"]}<br><span class="site-ver-fix"><b>Later corrected:</b> {e["corrected"]}</span></li>')
     items.append(
-        f'<li><b>Version {cur["number"]}: {html.escape(cur["title"])}</b> (this page, {html.escape(cur["made"])})'
+        f'<li><b>Version {cur["number"]}: {html.escape(cur["title"])}</b> <span class="site-ver-src">· {html.escape(cur["made"])} · this page</span>'
         f'<br>{html.escape(cur["summary"])}</li>')
     last = prev[-1]
     return f"""<div class="bm">
