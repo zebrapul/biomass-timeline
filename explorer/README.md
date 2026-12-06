@@ -1,6 +1,6 @@
 # Explorer
 
-`index.html` is the page of the interactive explorer "Earth's biomass through time, by kingdom (Dec 2026 update)", built as a claude.ai **Data** artifact. It runs inside that artifact type, which supplies `d3` (v7) and a `dash` object that loads the datasets and redraws the page; it does not run as a standalone web page.
+`index.html` is the page of the interactive explorer "Earth's biomass through time, by kingdom (Dec 2026 update)", built as a claude.ai **Data** artifact. It runs inside that artifact type, which supplies `d3` (v7) and a `dash` object that loads the datasets and redraws the page. The standalone version at the repository root (`index.html`, published at https://zebrapul.github.io/biomass-timeline/) is generated from this file by `scripts/build_site.py`; edit this file, not the generated one.
 
 The page reads five datasets, each an attached JSON file of the form `{rows, meta}` (the `meta` entry carries the full text of `scripts/build_biomass_data.py`, so each file records the code that made it):
 

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth's biomass through time, by kingdom</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Estimates of Earth's living biomass by kingdom from the Archean to the present, with uncertainty ranges and sources.">
+<style>
+:root{--color-fg:#1f2328;--color-fg-muted:#59636e;--color-bg:#ffffff;--color-panel:#f6f8fa;--color-border-line:#d1d9e0;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-gap-xl:32px;--cds-pad-lg:16px;--cds-radius:8px;
+--cds-chart-grid:#e3e7eb;--cds-text-secondary:#59636e;--cds-surface-popover:#ffffff;--cds-border:#d1d9e0;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.14);--link:#0969da}
+@media (prefers-color-scheme: dark){:root{--color-fg:#e6edf3;--color-fg-muted:#9198a1;--color-bg:#0d1117;--color-panel:#151b23;--color-border-line:#30363d;
+--cds-chart-grid:#262c34;--cds-text-secondary:#9198a1;--cds-surface-popover:#151b23;--cds-border:#30363d;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);--link:#4493f8;
+--tier-census:#deebf7;--tier-reconstruction:#9ecae1;--tier-order:#4292c6;--tier-speculative:#2f7ab9}}
+.bm-tw .bm-table{min-width:620px}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
+.site{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+.site a{color:var(--link)}
+.site-foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--color-border-line);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.dash-skeleton{opacity:.35}
+.dash-select{font:inherit;font-size:var(--cds-font-size-body);padding:4px 8px;border:1px solid var(--color-border-line);border-radius:6px;background-color:var(--color-panel);color:var(--color-fg)}
+</style>
+<script src="vendor/d3.v7.9.2.min.js"></script>
+<script>
+// Stand-in for the claude.ai Data runtime: loads the datasets and runs the page's drawings.
+window.dash = (function () {
+  var store = {}, draws = {}, order = [];
+  var ids = ['biomass_totals', 'biomass_cells', 'plant_changes', 'human_era_facts', 'biomass_sources'];
+  function data(id) { return store[id] || {status: 'loading', data: []}; }
+  function run(name) {
+    var fn = draws[name]; if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach(function (el) {
+      try { fn(el); } catch (e) { console.error('drawing ' + name + ' failed', e); }
+    });
+  }
+  function draw(name, fn) { if (fn) { if (!draws[name]) order.push(name); draws[name] = fn; } run(name); }
+  function all() { order.forEach(run); }
+  function start() {
+    Promise.all(ids.map(function (id) {
+      return fetch('explorer/data/' + id + '.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { store[id] = {status: 'ok', data: j.rows || j, meta: j.meta}; })
+        .catch(function (e) { store[id] = {status: 'error', data: [], message: String(e)}; });
+    })).then(all);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 150); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  return {data: data, draw: draw};
+})();
+</script>
+</head>
+<body>
+<div class="site">
+<style>
+.bm{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:980px}
+.bm-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.bm-lede{font-size:var(--cds-font-size-heading);line-height:1.45;margin:var(--cds-gap-sm) 0 0}
+.bm-lede b{font-variant-numeric:tabular-nums}
+.bm-s{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0;line-height:1.45}
+.bm h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.bm h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
+.bm p{line-height:1.5}
+.bm-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.bm-chart{position:relative;width:100%}
+#bm-totals-chart{min-height:340px}#bm-era-groups{min-height:200px}#bm-mix-chart{min-height:330px}#bm-human-chart{min-height:240px}
+.bm-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);max-width:280px;z-index:5;line-height:1.4}
+.bm-tip-h{font-weight:var(--cds-font-weight-medium)}
+.bm-chart text{font-size:var(--cds-font-size-caption);fill:var(--color-fg)}
+.bm-chart text.bm-ax{fill:var(--cds-text-secondary)}
+.bm-sel-bg{fill:var(--cds-chart-grid);opacity:.55}
+.bm-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 var(--cds-gap-sm)}
+.bm-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid transparent;box-sizing:border-box}
+.bm-sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bm-pick{display:flex;align-items:center;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.bm-era-name{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title)}
+.bm-big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.bm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0}
+.bm-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bm-tw{overflow-x:auto}
+.bm-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.bm-table th,.bm-table td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bm-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.bm-table .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bm ul{margin:var(--cds-gap-xs) 0;padding-left:1.2em;line-height:1.5}
+.bm details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+</style>
+<div class="bm">
+<header id="bm-head">
+<h1 class="bm-title">Earth's biomass through time, by kingdom</h1>
+<p class="bm-lede">Living things on Earth now hold about <b data-draw="tot" data-source="biomass_totals" data-field="total_mid" data-where="era_id=present" data-e="present">—</b> Gt C, roughly half the <b data-draw="tot" data-source="biomass_totals" data-field="total_mid" data-where="era_id=preag" data-e="preag">—</b> Gt C held before farming began. Before land plants, a far smaller biosphere lived mostly underground.</p>
+<p class="bm-s">Gt C is billions of tonnes of carbon in living tissue. Every value is a range. Only the present is a census; ice-age and historical values are reconstructions, and deep-time values are order-of-magnitude estimates.</p>
+</header>
+
+<section id="bm-totals">
+<h2>Total biomass in each era</h2>
+<p class="bm-s">Dots are medians and bars 95% ranges, on a log scale. A diamond marks the previous version's figure. Tap an era to open it below.</p>
+<div class="bm-legend"><span><span class="bm-sw" style="background:var(--tier-census,#08306b)"></span>Census</span><span><span class="bm-sw" style="background:var(--tier-reconstruction,#2171b5)"></span>Reconstruction</span><span><span class="bm-sw" style="background:var(--tier-order,#6baed6)"></span>Order of magnitude</span><span><span class="bm-sw" style="border-color:var(--tier-speculative,#9ecae1)"></span>Speculative</span><span>◇ Previous version</span></div>
+<div class="bm-chart dash-skeleton" id="bm-totals-chart" data-draw="totals-chart" data-source="biomass_totals"></div>
+</section>
+
+<section id="bm-era">
+<h2>Inside one era</h2>
+<label class="bm-pick">Era <select class="dash-select bm-era-select" aria-label="Era"><option value="archean">Archean</option><option value="proterozoic">Late Proterozoic</option><option value="cambrian">Cambrian</option><option value="devonian">Late Devonian</option><option value="carboniferous">Late Carboniferous</option><option value="cretaceous">Late Cretaceous</option><option value="lgm">Last Glacial Maximum</option><option value="preag">Before farming</option><option value="y1850">Pre-industrial (1850)</option><option value="present" selected>Present</option></select></label>
+<div class="bm-card" id="bm-era-card">
+<div class="bm-era-name" data-draw="era-name">—</div>
+<div class="bm-s" data-draw="era-when">—</div>
+<p><span class="bm-big" data-draw="era-tot" data-part="total_mid">—</span> Gt C in total, 95% range <span data-draw="era-tot" data-part="total_low">—</span> to <span data-draw="era-tot" data-part="total_high">—</span> Gt C.</p>
+<p data-era-note="archean" hidden>Microbes only. Before oxygen built up, primary productivity was probably low, and less continent may have stood above the sea, so both the surface and the underground biosphere were likely much smaller than today. These values are bounded guesses.</p>
+<p data-era-note="proterozoic" hidden>Eukaryotic algae are diversifying, but life is still microbial and aquatic. McMahon &amp; Parnell's illustrative ranges for 2.0 to 0.4 billion years ago put most biomass underground, in continental rock and beneath the seafloor.</p>
+<p data-era-note="cambrian" hidden>Animals radiate in the sea, yet shells make up a small share of limestone compared with later eras. Land is bare apart from microbial crusts, and the underground biosphere still outweighs the surface.</p>
+<p data-era-note="devonian" hidden>Vascular plants and the first forests spread across land: the largest change in the whole record. For the first time the surface biosphere outweighs the underground one.</p>
+<p data-era-note="carboniferous" hidden>Lycopsid coal forests grow in the tropics while ice caps cover the south. Coal records carbon buried over millions of years, not the biomass standing at one moment, so this era is not drawn as a peak.</p>
+<p data-era-note="cretaceous" hidden>A warm world with no permanent ice, and flowering plants spreading. Vegetation modelling finds a long window of high potential plant biomass from the Jurassic into the Paleogene, and marine shell biomass is high.</p>
+<p data-era-note="lgm" hidden>Ice sheets cover much of the north and CO₂ is near 185 ppm. Models put vegetation carbon a few hundred Gt C below pre-industrial levels. Large mammals are still widespread on most continents.</p>
+<p data-era-note="preag" hidden>Forests at their full post-glacial extent. Erb et al.'s potential vegetation, what today's climate would carry without land use, stands in for this baseline.</p>
+<p data-era-note="y1850" hidden>Millennia of clearing for crops and pasture, and of forest use, have already removed much of the plant biomass. Erb et al. infer that a large part of today's loss came before industrialisation.</p>
+<p data-era-note="present" hidden>The census era. Plants hold about half of what the land could carry without land use, wild mammals are a few per cent of mammal biomass, and the underground estimate is the least certain number in the census.</p>
+<div class="bm-chart dash-skeleton" id="bm-era-groups" data-draw="era-groups" data-source="biomass_cells"></div>
+</div>
+<div class="bm-tw"><table class="bm-table" id="bm-era-table" data-source="biomass_cells" data-row-key="key"><thead><tr><th data-field="group_label">Group</th><th data-field="central" class="n">Central (Gt C)</th><th data-field="low" class="n">Low</th><th data-field="high" class="n">High</th><th data-field="basis">Basis</th><th data-field="sources">Sources</th></tr></thead><tbody data-draw="era-table"></tbody></table></div>
+</section>
+
+<section id="bm-mix">
+<h2>Who held the biomass, era by era</h2>
+<p class="bm-s">Each group's share of the era's total, from central values.</p>
+<div class="bm-legend"><span><span class="bm-sq" style="background:#009E73"></span>Land plants</span><span><span class="bm-sq" style="background:#E69F00"></span>Surface bacteria &amp; archaea</span><span><span class="bm-sq" style="background:#7F4F24"></span>Deep-subsurface bacteria &amp; archaea</span><span><span class="bm-sq" style="background:#CC79A7"></span>Fungi</span><span><span class="bm-sq" style="background:#56B4E9"></span>Protists &amp; algae</span><span><span class="bm-sq" style="background:#0072B2"></span>Marine animals</span><span><span class="bm-sq" style="background:#D55E00"></span>Land animals</span></div>
+<div class="bm-chart dash-skeleton" id="bm-mix-chart" data-draw="mix-chart" data-source="biomass_cells"></div>
+</section>
+
+<section id="bm-human">
+<h2>Across human history: climate first, then land use</h2>
+<p>Land-plant biomass rose as the last ice age ended, with warming and rising CO₂, then fell as land was cleared, farmed, grazed and logged. Erb et al. compare actual vegetation with what today's climate would carry without land use, so that gap isolates land use from climate. The ranges are wide, and Erb et al. call the gap only a rough proxy for what was lost.</p>
+<div class="bm-cards">
+<div class="bm-card" id="bm-card-ice"><div class="bm-k">Land plants, 21,000 to 10,000 years ago</div><div><span class="bm-big" data-draw="chg" data-step="lgm_preag" data-part="mid" data-source="plant_changes" data-field="mid" data-where="step=lgm_preag">—</span> Gt C</div><div class="bm-k">95% range <span data-draw="chg" data-step="lgm_preag" data-part="low" data-source="plant_changes" data-field="low" data-where="step=lgm_preag">—</span> to <span data-draw="chg" data-step="lgm_preag" data-part="high" data-source="plant_changes" data-field="high" data-where="step=lgm_preag">—</span>. Mostly climate and CO₂.</div></div>
+<div class="bm-card" id="bm-card-farm"><div class="bm-k">Land plants, farming's start to 1850</div><div><span class="bm-big" data-draw="chg" data-step="preag_y1850" data-part="mid" data-source="plant_changes" data-field="mid" data-where="step=preag_y1850">—</span> Gt C</div><div class="bm-k">95% range <span data-draw="chg" data-step="preag_y1850" data-part="low" data-source="plant_changes" data-field="low" data-where="step=preag_y1850">—</span> to <span data-draw="chg" data-step="preag_y1850" data-part="high" data-source="plant_changes" data-field="high" data-where="step=preag_y1850">—</span>. Land use.</div></div>
+<div class="bm-card" id="bm-card-ind"><div class="bm-k">Land plants, 1850 to 2020</div><div><span class="bm-big" data-draw="chg" data-step="y1850_present" data-part="mid" data-source="plant_changes" data-field="mid" data-where="step=y1850_present">—</span> Gt C</div><div class="bm-k">95% range <span data-draw="chg" data-step="y1850_present" data-part="low" data-source="plant_changes" data-field="low" data-where="step=y1850_present">—</span> to <span data-draw="chg" data-step="y1850_present" data-part="high" data-source="plant_changes" data-field="high" data-where="step=y1850_present">—</span>. Land use.</div></div>
+<div class="bm-card" id="bm-card-share"><div class="bm-k">Share of the loss since farming that came before 1850</div><div><span class="bm-big" data-draw="chg" data-step="share_before_1850" data-part="mid" data-source="plant_changes" data-field="mid" data-where="step=share_before_1850">—</span>%</div><div class="bm-k">95% range <span data-draw="chg" data-step="share_before_1850" data-part="low" data-source="plant_changes" data-field="low" data-where="step=share_before_1850">—</span> to <span data-draw="chg" data-step="share_before_1850" data-part="high" data-source="plant_changes" data-field="high" data-where="step=share_before_1850">—</span>%.</div></div>
+</div>
+<div class="bm-chart dash-skeleton" id="bm-human-chart" data-draw="human-plants" data-source="biomass_cells"></div>
+<h3 id="bm-animals">Animals: small totals, steep losses</h3>
+<div class="bm-tw"><table class="bm-table" id="bm-facts" data-source="human_era_facts" data-row-key="id"><thead><tr><th data-field="label">Measure</th><th data-field="value" class="n">Value</th><th data-field="unit">Unit</th><th data-field="note">Note</th><th data-field="source">Source</th></tr></thead><tbody data-draw="facts-table"></tbody></table></div>
+</section>
+
+<section id="bm-changes">
+<h2>What changed from the previous version</h2>
+<ul>
+<li>The underground biosphere is no longer held at its modern size in every era. McMahon &amp; Parnell's own illustrative table puts it well below today's before land plants, and the modern size is itself disputed between Bar-On et al.'s census and Magnabosco et al.'s lower continental count, so it now carries a wide range.</li>
+<li>Totals before land plants fall sharply as a result (table below).</li>
+<li>Two new eras, the Last Glacial Maximum and 1850, separate climate-driven from human-driven change.</li>
+<li>Every group in every era now has a range and a basis label, and totals are Monte Carlo 95% ranges.</li>
+<li>Late Cretaceous plant biomass is set higher, following vegetation modelling of a Jurassic to Paleogene window and the productivity step that came with flowering plants.</li>
+<li>Marine animals before 1850 add back what fishing and whaling later removed.</li>
+<li>The 2025 fossil-forest review, cited as Wang 2025 before, is now cited under its first author, Liu.</li>
+</ul>
+<div class="bm-tw"><table class="bm-table" id="bm-compare" data-source="biomass_totals" data-row-key="era_id"><thead><tr><th data-field="era">Era</th><th data-field="previous_total" class="n">Previous (Gt C)</th><th data-field="total_mid" class="n">Now, median</th><th data-field="total_low" class="n">95% low</th><th data-field="total_high" class="n">95% high</th></tr></thead><tbody data-draw="compare-table"></tbody></table></div>
+</section>
+
+<details id="bm-method"><summary>How the estimates were built</summary>
+<p>Each group in each era is a low, central and high value in Gt C. A published estimate is taken from a paper with its stated range. A derived value is arithmetic on published numbers: 1850 plants, for example, are Erb et al.'s potential vegetation minus their pre-industrial land-use loss. A bounded judgement is not a published number: it is a pick within limits set by the papers cited beside it.</p>
+<p>Totals come from 200,000 Monte Carlo draws per era, each group drawn from a split log-normal with its low and high as the 2.5th and 97.5th percentiles. Groups are treated as independent; where one method biases several groups at once, the true ranges are wider.</p>
+<p>Confidence tiers: Census is a present-day compilation of measurements; Reconstruction rests on models and data for a specific past state; Order of magnitude rests on proxies such as fossils and rock composition; Speculative is little more than bounds.</p>
+</details>
+
+<section id="bm-sources">
+<h2>Sources</h2>
+<div class="bm-tw"><table class="bm-table" id="bm-src" data-source="biomass_sources" data-row-key="key"><thead><tr><th data-field="citation">Paper</th><th data-field="used_for">Used for</th><th data-field="read">How it was read</th></tr></thead><tbody data-draw="sources-table"></tbody></table></div>
+</section>
+</div>
+
+<script>
+(function(){
+const GC={plants:'#009E73',surf_mic:'#E69F00',deep:'#7F4F24',fungi:'#CC79A7',protists:'#56B4E9',anim_mar:'#0072B2',anim_land:'#D55E00'};
+const G=['plants','surf_mic','deep','fungi','protists','anim_mar','anim_land'];
+const GS={plants:'Land plants',surf_mic:'Surface microbes',deep:'Underground microbes',fungi:'Fungi',protists:'Protists & algae',anim_mar:'Marine animals',anim_land:'Land animals'};
+const TIER={'Census':'var(--tier-census,#08306b)','Reconstruction':'var(--tier-reconstruction,#2171b5)','Order of magnitude':'var(--tier-order,#6baed6)','Speculative':'var(--tier-speculative,#9ecae1)'};
+const num=v=>(v==null||v===''||isNaN(+v))?'—':(Math.abs(+v)>=10?d3.format(',.0f')(+v):d3.format('.3~r')(+v));
+const enc=s=>String(s).replace(/[%&=,]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+window.bm={GC,G,GS,TIER,num,enc,era:'present'};
+window.bm.ok=function(el,id){const s=dash.data(id);if(s.status==='ok'){el.classList.remove('dash-skeleton');return s.data;}
+ if(s.status==='loading'){el.classList.add('dash-skeleton');}else{el.classList.remove('dash-skeleton');}
+ if(s.status==='error'||s.status==='missing'){if(el.tagName==='TBODY'){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='This table could not load.';tr.appendChild(td);el.replaceChildren(tr);}else{el.textContent='This part could not load.';}}
+ return null;};
+window.bm.tip=function(el){const t=document.createElement('div');t.className='bm-tip';t.hidden=true;el.appendChild(t);
+ return {show(ev,lines){t.replaceChildren(...lines.map((s,i)=>{const d=document.createElement('div');d.textContent=s;if(i===0)d.className='bm-tip-h';return d;}));t.hidden=false;const r=el.getBoundingClientRect();let x=ev.clientX-r.left+12,y=ev.clientY-r.top+12;const w=t.offsetWidth,h=t.offsetHeight;if(x+w>r.width)x=Math.max(0,ev.clientX-r.left-w-12);if(y+h>r.height)y=Math.max(0,ev.clientY-r.top-h-12);t.style.left=x+'px';t.style.top=y+'px';},hide(){t.hidden=true;}};};
+window.bm.table=function(tb,rows,cols,keyOf){tb.replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');tr.setAttribute('data-key',enc(keyOf(r)));
+ cols.forEach(c=>{const td=document.createElement('td');if(c.n)td.className='n';const v=c.get?c.get(r):r[c.f];
+  if(c.link&&typeof r.url==='string'&&/^https:\/\//.test(r.url)){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent=v;td.appendChild(a);}else{td.textContent=(v==null?'':String(v));}
+  tr.appendChild(td);});return tr;}));};
+window.bm.select=function(id){window.bm.era=id;document.querySelectorAll('.bm-era-select').forEach(s=>{s.value=id;});
+ document.querySelectorAll('[data-era-note]').forEach(n=>{n.hidden=n.getAttribute('data-era-note')!==id;});
+ ['totals-chart','era-name','era-when','era-tot','era-groups','era-table'].forEach(n=>dash.draw(n));};
+document.querySelectorAll('.bm-era-select').forEach(s=>{s.addEventListener('change',()=>window.bm.select(s.value));});
+document.querySelectorAll('[data-era-note]').forEach(n=>{n.hidden=n.getAttribute('data-era-note')!==window.bm.era;});
+})();
+</script>
+
+<script>
+(function(){const B=window.bm;
+function tots(){const s=dash.data('biomass_totals');return s.status==='ok'?s.data.map(d=>({...d,era_order:+d.era_order,total_low:+d.total_low,total_mid:+d.total_mid,total_high:+d.total_high,previous_total:(d.previous_total==null||d.previous_total==='')?null:+d.previous_total})).sort((a,b)=>a.era_order-b.era_order):null;}
+function cells(){const s=dash.data('biomass_cells');return s.status==='ok'?s.data.map(d=>({...d,era_order:+d.era_order,low:+d.low,central:+d.central,high:+d.high})):null;}
+
+dash.draw('tot',el=>{const d=B.ok(el,'biomass_totals');if(!d){if(dash.data('biomass_totals').status!=='loading')el.textContent='—';return;}const r=tots().find(x=>x.era_id===el.getAttribute('data-e'));el.textContent=r?B.num(r.total_mid):'—';});
+
+dash.draw('totals-chart',el=>{const d=B.ok(el,'biomass_totals');if(!d)return;const rows=tots();el.replaceChildren();
+ const W=el.clientWidth||640,lab=Math.min(170,Math.max(140,W*0.3)),m={t:6,r:48,b:38,l:lab},rh=30,H=m.t+m.b+rh*rows.length;
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Total biomass in each era on a log scale with 95% ranges and the previous version for comparison');
+ const x=d3.scaleLog().domain([1,3000]).range([m.l,W-m.r]),y=i=>m.t+i*rh+rh/2,ticks=[1,10,100,1000];
+ svg.append('g').selectAll('line').data(ticks).join('line').attr('x1',x).attr('x2',x).attr('y1',m.t).attr('y2',H-m.b).style('stroke','var(--cds-chart-grid)');
+ svg.append('g').selectAll('text').data(ticks).join('text').attr('class','bm-ax').attr('x',x).attr('y',H-m.b+15).attr('text-anchor','middle').text(t=>t>=1000?'1k':t);
+ svg.append('text').attr('class','bm-ax').attr('x',(m.l+W-m.r)/2).attr('y',H-4).attr('text-anchor','middle').text('Total biomass (Gt C, log scale)');
+ const tp=B.tip(el);
+ const g=svg.append('g').selectAll('g').data(rows).join('g').style('cursor','pointer');
+ g.append('rect').attr('x',0).attr('y',(r,i)=>m.t+i*rh).attr('width',W).attr('height',rh).attr('class',r=>r.era_id===B.era?'bm-sel-bg':'').style('fill',r=>r.era_id===B.era?null:'transparent');
+ g.append('text').attr('x',m.l-8).attr('y',(r,i)=>y(i)+4).attr('text-anchor','end').style('font-weight',r=>r.era_id===B.era?'600':null).text(r=>r.era);
+ g.append('line').attr('x1',r=>x(Math.max(1,r.total_low))).attr('x2',r=>x(r.total_high)).attr('y1',(r,i)=>y(i)).attr('y2',(r,i)=>y(i)).style('stroke',r=>B.TIER[r.tier]).style('stroke-width',3);
+ g.filter(r=>r.previous_total!=null).append('path').attr('d',d3.symbol(d3.symbolDiamond,46)).attr('transform',r=>'translate('+x(r.previous_total)+','+y(rows.indexOf(r))+')').style('fill','none').style('stroke','var(--color-fg-muted)').style('stroke-width',1.5);
+ g.append('circle').attr('cx',r=>x(r.total_mid)).attr('cy',(r,i)=>y(i)).attr('r',5.5).style('fill',r=>r.tier==='Speculative'?'var(--color-bg)':B.TIER[r.tier]).style('stroke',r=>B.TIER[r.tier]).style('stroke-width',2);
+ g.append('text').attr('x',r=>x(r.total_high)+6).attr('y',(r,i)=>y(i)+4).text(r=>B.num(r.total_mid));
+ g.on('mousemove',(ev,r)=>tp.show(ev,[r.era+' ('+r.when+')','Median '+B.num(r.total_mid)+' Gt C; 95% range '+B.num(r.total_low)+' to '+B.num(r.total_high),'Previous version: '+(r.previous_total==null?'not included':B.num(r.previous_total)+' Gt C'),'Plants '+r.plant_share_pct+'% · underground microbes '+r.deep_share_pct+'%','Confidence: '+r.tier])).on('mouseleave',()=>tp.hide()).on('click',(ev,r)=>B.select(r.era_id));
+});
+
+dash.draw('era-name',el=>{const d=B.ok(el,'biomass_totals');if(!d)return;const r=tots().find(x=>x.era_id===B.era);el.textContent=r?r.era:'—';});
+dash.draw('era-when',el=>{const d=B.ok(el,'biomass_totals');if(!d)return;const r=tots().find(x=>x.era_id===B.era);el.textContent=r?(r.when+' · confidence: '+r.tier):'—';});
+dash.draw('era-tot',el=>{const d=B.ok(el,'biomass_totals');if(!d)return;const r=tots().find(x=>x.era_id===B.era);const f=el.getAttribute('data-part');
+ el.setAttribute('data-source','biomass_totals');el.setAttribute('data-field',f);el.setAttribute('data-where','era_id='+B.enc(B.era));el.textContent=r?B.num(r[f]):'—';});
+
+dash.draw('era-groups',el=>{const d=B.ok(el,'biomass_cells');if(!d)return;el.replaceChildren();
+ const rows=cells().filter(r=>r.era_id===B.era&&r.central>0).sort((a,b)=>B.G.indexOf(a.group)-B.G.indexOf(b.group));
+ if(!rows.length){el.textContent='No estimates for this era.';return;}
+ const W=el.clientWidth||640,lab=Math.min(160,Math.max(140,W*0.3)),m={t:6,r:48,b:38,l:lab},rh=28,H=m.t+m.b+rh*rows.length;
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Biomass of each group in the selected era, log scale, with ranges');
+ const x=d3.scaleLog().domain([0.001,3000]).range([m.l,W-m.r]),y=i=>m.t+i*rh+rh/2;
+ const ticks=W<520?[0.01,1,100]:[0.001,0.01,0.1,1,10,100,1000];
+ svg.append('g').selectAll('line').data(ticks).join('line').attr('x1',x).attr('x2',x).attr('y1',m.t).attr('y2',H-m.b).style('stroke','var(--cds-chart-grid)');
+ svg.append('g').selectAll('text').data(ticks).join('text').attr('class','bm-ax').attr('x',x).attr('y',H-m.b+15).attr('text-anchor','middle').text(t=>t>=1000?'1k':String(t));
+ svg.append('text').attr('class','bm-ax').attr('x',(m.l+W-m.r)/2).attr('y',H-4).attr('text-anchor','middle').text('Biomass (Gt C, log scale)');
+ const tp=B.tip(el);
+ const g=svg.append('g').selectAll('g').data(rows).join('g');
+ g.append('rect').attr('x',0).attr('y',(r,i)=>m.t+i*rh).attr('width',W).attr('height',rh).style('fill','transparent');
+ g.append('text').attr('x',m.l-8).attr('y',(r,i)=>y(i)+4).attr('text-anchor','end').text(r=>B.GS[r.group]);
+ g.append('line').attr('x1',r=>x(r.low)).attr('x2',r=>x(r.high)).attr('y1',(r,i)=>y(i)).attr('y2',(r,i)=>y(i)).style('stroke',r=>B.GC[r.group]).style('stroke-width',4).style('opacity',0.55);
+ g.append('circle').attr('cx',r=>x(r.central)).attr('cy',(r,i)=>y(i)).attr('r',5).style('fill',r=>B.GC[r.group]);
+ g.append('text').attr('x',r=>x(r.high)+6).attr('y',(r,i)=>y(i)+4).text(r=>B.num(r.central));
+ g.on('mousemove',(ev,r)=>tp.show(ev,[r.group_label,'Central '+B.num(r.central)+' Gt C; range '+B.num(r.low)+' to '+B.num(r.high),'Basis: '+r.basis,'Sources: '+(r.sources||'none cited; bounded judgement')])).on('mouseleave',()=>tp.hide());
+});
+
+dash.draw('era-table',tb=>{const d=B.ok(tb,'biomass_cells');if(!d)return;const rows=cells().filter(r=>r.era_id===B.era&&r.central>0).sort((a,b)=>B.G.indexOf(a.group)-B.G.indexOf(b.group));
+ B.table(tb,rows,[{f:'group_label'},{f:'central',n:1,get:r=>B.num(r.central)},{f:'low',n:1,get:r=>B.num(r.low)},{f:'high',n:1,get:r=>B.num(r.high)},{f:'basis'},{f:'sources',get:r=>r.sources||'None cited'}],r=>r.key);});
+
+dash.draw('mix-chart',el=>{const d=B.ok(el,'biomass_cells');if(!d)return;el.replaceChildren();const all=cells();
+ const eras=Array.from(d3.group(all,r=>r.era_id),([id,rs])=>({id,era:rs[0].era,order:rs[0].era_order,rs})).sort((a,b)=>a.order-b.order);
+ const W=el.clientWidth||640,lab=Math.min(170,Math.max(140,W*0.3)),m={t:6,r:12,b:38,l:lab},rh=30,H=m.t+m.b+rh*eras.length;
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Share of total biomass held by each group in each era');
+ const x=d3.scaleLinear().domain([0,100]).range([m.l,W-m.r]);const tp=B.tip(el);
+ svg.append('g').selectAll('text').data([0,50,100]).join('text').attr('class','bm-ax').attr('x',x).attr('y',H-m.b+15).attr('text-anchor','middle').text(t=>t+'%');
+ svg.append('text').attr('class','bm-ax').attr('x',(m.l+W-m.r)/2).attr('y',H-4).attr('text-anchor','middle').text('Share of the era total');
+ eras.forEach((e,i)=>{const tot=d3.sum(e.rs,r=>r.central);let acc=0;const yy=m.t+i*rh+4;
+  svg.append('text').attr('x',m.l-8).attr('y',yy+rh/2).attr('text-anchor','end').text(e.era);
+  B.G.forEach(gk=>{const r=e.rs.find(q=>q.group===gk);if(!r||!(r.central>0))return;const p=100*r.central/tot;
+   svg.append('rect').attr('x',x(acc)).attr('y',yy).attr('width',Math.max(0,x(acc+p)-x(acc))).attr('height',rh-8).style('fill',B.GC[gk])
+    .on('mousemove',ev=>tp.show(ev,[e.era+': '+r.group_label,d3.format('.1f')(p)+'% of the total ('+B.num(r.central)+' Gt C central)'])).on('mouseleave',()=>tp.hide());acc+=p;});});
+});
+
+dash.draw('chg',el=>{const d=B.ok(el,'plant_changes');if(!d){if(dash.data('plant_changes').status!=='loading')el.textContent='—';return;}
+ const r=d.find(x=>x.step===el.getAttribute('data-step'));const p=el.getAttribute('data-part');if(!r){el.textContent='—';return;}const v=+r[p];
+ el.textContent=(r.unit!=='%'&&p==='mid'&&v>0?'+':'')+String(v);});
+
+dash.draw('human-plants',el=>{const d=B.ok(el,'biomass_cells');if(!d)return;el.replaceChildren();
+ const sel=[['lgm','21,000 years ago'],['preag','10,000 years ago'],['y1850','1850'],['present','2020']];
+ const rows=sel.map(([id,lab])=>{const r=cells().find(c=>c.era_id===id&&c.group==='plants');return r?{...r,lab}:null;}).filter(Boolean);
+ const W=el.clientWidth||640,m={t:14,r:16,b:40,l:52},H=240;
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Land-plant biomass at the last glacial maximum, before farming, in 1850 and in 2020, with ranges');
+ const x=d3.scalePoint().domain(rows.map(r=>r.lab)).range([m.l+20,W-m.r-20]),y=d3.scaleLinear().domain([0,1250]).range([H-m.b,m.t]);
+ svg.append('g').selectAll('line').data([0,250,500,750,1000,1250]).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
+ svg.append('g').selectAll('text').data([0,250,500,750,1000,1250]).join('text').attr('class','bm-ax').attr('x',m.l-6).attr('y',v=>y(v)+4).attr('text-anchor','end').text(v=>d3.format(',')(v));
+ svg.append('g').selectAll('text').data(rows).join('text').attr('class','bm-ax').attr('x',r=>x(r.lab)).attr('y',H-m.b+16).attr('text-anchor','middle').text(r=>r.lab);
+ svg.append('text').attr('class','bm-ax').attr('x',m.l).attr('y',H-6).text('Land-plant biomass (Gt C)');
+ svg.append('path').datum(rows).attr('d',d3.line().x(r=>x(r.lab)).y(r=>y(r.central))).style('fill','none').style('stroke',B.GC.plants).style('stroke-width',1.5);
+ const tp=B.tip(el);const g=svg.append('g').selectAll('g').data(rows).join('g');
+ g.append('line').attr('x1',r=>x(r.lab)).attr('x2',r=>x(r.lab)).attr('y1',r=>y(r.low)).attr('y2',r=>y(r.high)).style('stroke',B.GC.plants).style('stroke-width',3).style('opacity',0.6);
+ g.append('circle').attr('cx',r=>x(r.lab)).attr('cy',r=>y(r.central)).attr('r',6).style('fill',B.GC.plants);
+ g.append('text').attr('x',r=>x(r.lab)+10).attr('y',r=>y(r.central)+4).text(r=>B.num(r.central));
+ g.on('mousemove',(ev,r)=>tp.show(ev,[r.era+' ('+r.lab+')','Central '+B.num(r.central)+' Gt C; range '+B.num(r.low)+' to '+B.num(r.high),'Basis: '+r.basis,'Sources: '+r.sources])).on('mouseleave',()=>tp.hide());
+});
+
+dash.draw('facts-table',tb=>{const d=B.ok(tb,'human_era_facts');if(!d)return;B.table(tb,d,[{f:'label'},{f:'value',n:1,get:r=>B.num(r.value)},{f:'unit'},{f:'note'},{f:'source'}],r=>r.id);});
+dash.draw('compare-table',tb=>{const d=B.ok(tb,'biomass_totals');if(!d)return;B.table(tb,tots(),[{f:'era'},{f:'previous_total',n:1,get:r=>r.previous_total==null?'new era':B.num(r.previous_total)},{f:'total_mid',n:1,get:r=>B.num(r.total_mid)},{f:'total_low',n:1,get:r=>B.num(r.total_low)},{f:'total_high',n:1,get:r=>B.num(r.total_high)}],r=>r.era_id);});
+dash.draw('sources-table',tb=>{const d=B.ok(tb,'biomass_sources');if(!d)return;B.table(tb,d,[{f:'citation',link:1},{f:'used_for'},{f:'read'}],r=>r.key);});
+})();
+</script>
+<footer class="site-foot">
+<p>Estimates compiled with Claude (Anthropic) in December 2026 from the published sources listed above; many deep-time values are bounded judgements rather than published numbers. Data, code and the full method are in the <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
+</footer>
+</div>
+</body>
+</html>
