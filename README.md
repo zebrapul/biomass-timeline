@@ -37,6 +37,8 @@ All values are in Gt C (billions of tonnes of carbon in living tissue). Totals a
 
 ```
 README.md                     this file
+LICENSE                       MIT licence for the code
+LICENSE-DATA                  CC BY 4.0 licence for the data, figure and writing
 index.html                    the explorer as a standalone page, served by GitHub Pages (generated)
 .nojekyll                     tells GitHub Pages to serve the files as they are
 scripts/
@@ -122,6 +124,20 @@ The work grew in stages, each prompted by a question or a critique of the stage 
 - "Before farming" uses Erb et al.'s potential vegetation under today's climate as a stand-in for the early-Holocene baseline.
 - Several sources were read from abstracts and records only, notably Magnabosco et al. 2018 and Crockford et al. 2023.
 - The `archive/` versions contain errors corrected later; they are kept as a record, not for reuse.
+
+## Licence
+
+| What | Licence |
+|---|---|
+| Code: `scripts/`, `explorer/index.html`, the generated `index.html`, `archive/*.jsx` | MIT ([`LICENSE`](LICENSE)) |
+| Data, figure and writing: `data/`, `explorer/data/`, `figures/`, `docs/` and the README files | CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)) |
+| d3 v7.9.2 in `vendor/` | ISC, © Mike Bostock ([`vendor/d3-LICENSE.txt`](vendor/d3-LICENSE.txt)) |
+
+The copy of `scripts/build_biomass_data.py` carried in each `explorer/data/*.json` file's `meta` stays under the MIT licence.
+
+**The published sources.** The estimates combine individual values from the published papers listed below, each attributed in the data files' `sources` columns, with bounded judgements made for this project. No text, tables or figures from those papers are reproduced here. CC BY 4.0 covers this compilation, the derived ranges and totals, the figure and the writing; it grants no rights in the original papers, which remain under their own terms.
+
+**Credit.** If you reuse the data, credit this repository, for example: *Biomass timeline (zebrapul, 2026), https://github.com/zebrapul/biomass-timeline, CC BY 4.0*. Please also cite the original papers for any values you rely on.
 
 ## Sources
 

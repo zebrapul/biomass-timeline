@@ -76,6 +76,7 @@ window.dash = (function () {
 FOOT = """
 <footer class="site-foot">
 <p>Estimates compiled with Claude (Anthropic) in December 2026 from the published sources listed above; many deep-time values are bounded judgements rather than published numbers. Data, code and the full method are in the <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
+<p>Data, figure and text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/zebrapul/biomass-timeline/blob/main/LICENSE">MIT</a>. Please also cite the original papers for any values you reuse.</p>
 </footer>
 </div>
 </body>
