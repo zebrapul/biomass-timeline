@@ -26,6 +26,10 @@
 .site-intro li{margin-bottom:6px}
 .site-jump{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:0}
 .site-made{margin-top:var(--cds-gap-xl)}
+.site-versions{margin-top:var(--cds-gap-xl)}
+.site-ver-list{padding-left:1.4em}
+.site-ver-list li{margin-bottom:12px;line-height:1.5}
+.site-ver-src,.site-ver-fix{color:var(--color-fg-muted)}
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
 .site{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
 .site a{color:var(--link)}
@@ -124,7 +128,7 @@ window.dash = (function () {
 <li>Colour shows confidence: <i>Census</i> (present-day measurements), <i>Reconstruction</i> (models and data for a specific past state), <i>Order of magnitude</i> (fossil and rock proxies) and <i>Speculative</i> (little more than bounds).</li>
 <li>Click an era in the first chart, or pick one from the menu, to see what it held. The tables give each group's basis (a published estimate, a value derived from published numbers, or a bounded judgement) and its sources.</li>
 </ul>
-<p class="site-jump">Jump to: <a href="#bm-totals">Totals by era</a> · <a href="#bm-era">Inside one era</a> · <a href="#bm-mix">Who held the biomass</a> · <a href="#bm-human">Human history</a> · <a href="#site-made">How this was made</a> · <a href="#bm-sources">Sources</a></p>
+<p class="site-jump">Jump to: <a href="#bm-totals">Totals by era</a> · <a href="#bm-era">Inside one era</a> · <a href="#bm-mix">Who held the biomass</a> · <a href="#bm-human">Human history</a> · <a href="#site-made">How this was made</a> · <a href="#bm-sources">Sources</a> · <a href="#site-versions">Previous versions</a></p>
 </section>
 
 <section id="bm-totals">
@@ -329,7 +333,20 @@ dash.draw('facts-table',tb=>{const d=B.ok(tb,'human_era_facts');if(!d)return;B.t
 dash.draw('compare-table',tb=>{const d=B.ok(tb,'biomass_totals');if(!d)return;B.table(tb,tots(),[{f:'era'},{f:'previous_total',n:1,get:r=>r.previous_total==null?'new era':B.num(r.previous_total)},{f:'total_mid',n:1,get:r=>B.num(r.total_mid)},{f:'total_low',n:1,get:r=>B.num(r.total_low)},{f:'total_high',n:1,get:r=>B.num(r.total_high)}],r=>r.era_id);});
 dash.draw('sources-table',tb=>{const d=B.ok(tb,'biomass_sources');if(!d)return;B.table(tb,d,[{f:'citation',link:1},{f:'used_for'},{f:'read'}],r=>r.key);});
 })();
-</script>
+</script><div class="bm">
+<section id="site-versions" class="site-versions">
+<h2>Previous versions</h2>
+<p>This is version 5 of the explorer. The earlier versions are kept as they were, so the way the estimate developed can be traced, including errors that were later corrected. Their numbers are superseded. Each one links to the version before and after it, starting from <a href="versions/v1/">version 1</a>; the one before this page is <a href="versions/v4/">version 4</a>.</p>
+<ol class="site-ver-list">
+<li><a href="versions/v1/"><b>Version 1: Biomass Through Time</b></a> <span class="site-ver-src">· 5 March 2026 · <a href="https://github.com/zebrapul/biomass-timeline/blob/main/archive/v1-biomass-through-time.jsx">source</a></span><br>The first timeline: total biomass at each era from the Archean to the present, with a breakdown by broad group and illustrative numbers.<br><span class="site-ver-fix"><b>Later corrected:</b> No uncertainty was shown, the Carboniferous was drawn as a peak (coal records carbon buried over millions of years, not standing biomass), and the deep underground biosphere was missing.</span></li>
+<li><a href="versions/v2/"><b>Version 2: Biomass Through Time (revised)</b></a> <span class="site-ver-src">· 12 May 2026 · <a href="https://github.com/zebrapul/biomass-timeline/blob/main/archive/v2-biomass-through-time.jsx">source</a></span><br>A revision of version 1 after a critique: a confidence tier for each era, no Carboniferous peak, the deep biosphere added from McMahon &amp; Parnell 2018, and Erb et al. 2018&#x27;s potential vegetation as the baseline before farming.<br><span class="site-ver-fix"><b>Later corrected:</b> The deep biosphere was held at its modern size, about 70 Gt C, in every era, which put totals before land plants far too high.</span></li>
+<li><a href="versions/v3/"><b>Version 3: A Taxonomic Census</b></a> <span class="site-ver-src">· 12 May 2026 · <a href="https://github.com/zebrapul/biomass-timeline/blob/main/archive/v3-biomass-taxonomy-explorer.jsx">source</a></span><br>A snapshot of today rather than a timeline: biomass by kingdom and subgroup, with each kingdom&#x27;s stated uncertainty, from Bar-On et al. 2018 and later studies of marine life, wild mammals and land arthropods.<br><span class="site-ver-fix"><b>Later corrected:</b> The deep underground biosphere took Bar-On et al.&#x27;s value alone. The current version gives it a wide range to allow for the lower estimate of Magnabosco et al. 2018.</span></li>
+<li><a href="versions/v4/"><b>Version 4: 3.5 Billion Years of Life</b></a> <span class="site-ver-src">· 12 May 2026 · <a href="https://github.com/zebrapul/biomass-timeline/blob/main/archive/v4-biomass-time-taxonomy.jsx">source</a></span><br>The kingdom breakdown of version 3 carried back through every era, adding studies on Carboniferous forests, flowering plants and the loss of large mammals.<br><span class="site-ver-fix"><b>Later corrected:</b> The deep biosphere was still about 70 Gt C in every era, so totals before land plants were 5 to 13 times too high. There were no Last Glacial Maximum or 1850 eras, Late Cretaceous plants were set lower, and a 2025 fossil-forest review was cited under the wrong first author.</span></li>
+<li><b>Version 5: Earth&#x27;s biomass through time, by kingdom</b> <span class="site-ver-src">· 5 December 2026 · this page</span><br>Rebuilt with a range and a basis for every value, Monte Carlo totals, and two new eras (the Last Glacial Maximum and 1850) to separate climate from land use.</li>
+</ol>
+</section>
+</div>
+
 <footer class="site-foot">
 <p>Earth's biomass through time, compiled December 2026. Data, code and method: <a href="https://github.com/zebrapul/biomass-timeline">biomass-timeline repository</a>.</p>
 <p>Data, figure and text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/zebrapul/biomass-timeline/blob/main/LICENSE">MIT</a>. Please also cite the original papers for any values you reuse.</p>

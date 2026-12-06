@@ -45,8 +45,14 @@ scripts/
   build_biomass_data.py       the estimate table, Monte Carlo totals, CSVs and explorer data files
   make_summary_figure.py      the three-panel summary figure
   build_site.py               makes index.html from explorer/index.html
+  build_versions.mjs          builds the earlier explorers in archive/ into pages under versions/
 site/
   intro.html, about.html      the introduction and "How this was made" text added to the site page
+  versions.json               what each earlier version was and what was later corrected
+versions/
+  v1/ … v4/                   the earlier explorers as viewable pages, linked in series (generated)
+  assets/                     their bundled code, with React (MIT, react-LICENSE.txt)
+package.json                  build tools for versions/ (esbuild, React)
 data/
   biomass_estimates_by_era_and_group.csv   low / central / high per era and group, with basis and sources
   biomass_totals_by_era.csv                Monte Carlo totals, plant and deep-biosphere shares
@@ -72,6 +78,7 @@ pip install numpy pandas matplotlib
 python scripts/build_biomass_data.py
 python scripts/make_summary_figure.py
 python scripts/build_site.py
+npm install && npm run build:versions     # only needed if archive/ or site/versions.json changes
 ```
 
 The Monte Carlo uses a fixed seed (20261205), so the totals above reproduce exactly.
@@ -84,7 +91,10 @@ The explorer was first built as a claude.ai Data artifact (`explorer/index.html`
 - a small stand-in for `dash` that reads `explorer/data/*.json` and redraws the charts on load and on resize;
 - light and dark colour schemes that follow the reader's system setting (the confidence-tier colours are reversed in dark mode so the census era stays the most prominent);
 - an introduction (`site/intro.html`) and a note on how the estimates were made (`site/about.html`), which only appear on the GitHub Pages version;
+- a "Previous versions" section at the bottom, built from `site/versions.json`;
 - a footer linking back to this repository.
+
+The four earlier explorers in `archive/` were React components made as claude.ai artifacts. `scripts/build_versions.mjs` bundles each one with React (using esbuild) into `versions/assets/` and writes a page for it at `versions/v1/` to `versions/v4/`. A bar at the top of each page marks it as superseded, links to the previous and next version and to the current one, and explains what that version was and what was later corrected. The version pages are marked `noindex`, so search engines don't list their superseded numbers.
 
 GitHub Pages serves the `main` branch from the repository root. After changing the estimate, run `build_biomass_data.py` and then `build_site.py`, and commit the regenerated files; the live page updates a minute or two after the push. To view it locally, run `python -m http.server` in the repository root and open http://localhost:8000 (opening `index.html` directly from disk will not load the data).
 
@@ -108,7 +118,7 @@ The work grew in stages, each prompted by a question or a critique of the stage 
    - *Uncertainty.* Totals from 200,000 Monte Carlo draws per era, each cell drawn from a split log-normal with its low and high as the 2.5th and 97.5th percentiles.
    - *Computation.* Run in Claude Science on the user's computer. The files in this repository were regenerated from the scripts here, which reproduce the same numbers.
    - *Outputs.* The summary figure, an interactive explorer (claude.ai Data artifact, source in `explorer/`), and estimate notes saved to the claude.ai Project (`docs/`).
-   - *Publishing.* The explorer was turned into a standalone page (`scripts/build_site.py`), checked in a headless browser at desktop and phone widths and in light and dark mode, and published with GitHub Pages.
+   - *Publishing.* The explorer was turned into a standalone page (`scripts/build_site.py`), checked in a headless browser at desktop and phone widths and in light and dark mode, and published with GitHub Pages. The four earlier explorers were built into pages linked in series (`scripts/build_versions.mjs`), so each version can be opened next to the one before and after it.
    - *Checks.* Figure layout checked for clipped or overlapping text; totals reproduced in a second run; references resolved in OpenAlex.
 
 ### What changed between v4 and the current estimate
@@ -132,9 +142,10 @@ The work grew in stages, each prompted by a question or a critique of the stage 
 
 | What | Licence |
 |---|---|
-| Code: `scripts/`, `explorer/index.html`, the generated `index.html`, `archive/*.jsx` | MIT ([`LICENSE`](LICENSE)) |
+| Code: `scripts/`, `explorer/index.html`, the generated `index.html` and `versions/`, `archive/*.jsx` | MIT ([`LICENSE`](LICENSE)) |
 | Data, figure and writing: `data/`, `explorer/data/`, `figures/`, `docs/` and the README files | CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)) |
 | d3 v7.9.2 in `vendor/` | ISC, © Mike Bostock ([`vendor/d3-LICENSE.txt`](vendor/d3-LICENSE.txt)) |
+| React, bundled into `versions/assets/` | MIT, © Facebook, Inc. and its affiliates ([`versions/assets/react-LICENSE.txt`](versions/assets/react-LICENSE.txt)) |
 
 The copy of `scripts/build_biomass_data.py` carried in each `explorer/data/*.json` file's `meta` stays under the MIT licence.
 

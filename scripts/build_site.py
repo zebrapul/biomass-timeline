@@ -8,10 +8,14 @@ tokens. This script wraps that same page with:
     on load and on resize;
   - light and dark values for the design tokens the page uses;
   - the introduction (site/intro.html, after the page header) and the note on how the
-    estimates were made (site/about.html, before the sources). Edit those files to change the text.
+    estimates were made (site/about.html, before the sources). Edit those files to change the text;
+  - a "Previous versions" section at the bottom, from site/versions.json, linking to the
+    earlier explorers that scripts/build_versions.mjs builds under versions/.
 
 Run from anywhere after editing explorer/index.html:  python scripts/build_site.py
 """
+import html
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,6 +49,10 @@ HEAD = """<!DOCTYPE html>
 .site-intro li{margin-bottom:6px}
 .site-jump{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:0}
 .site-made{margin-top:var(--cds-gap-xl)}
+.site-versions{margin-top:var(--cds-gap-xl)}
+.site-ver-list{padding-left:1.4em}
+.site-ver-list li{margin-bottom:12px;line-height:1.5}
+.site-ver-src,.site-ver-fix{color:var(--color-fg-muted)}
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
 .site{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
 .site a{color:var(--link)}
@@ -112,6 +120,34 @@ REPLACEMENTS = [
 ]
 
 
+def versions_section():
+    """The "Previous versions" section, from site/versions.json (also used by build_versions.mjs)."""
+    info = json.loads((ROOT / "site/versions.json").read_text(encoding="utf-8"))
+    cur, prev = info["current"], info["previous"]
+    repo = "https://github.com/zebrapul/biomass-timeline/blob/main/"
+    items = []
+    for v in prev:
+        e = {k: html.escape(str(x)) for k, x in v.items()}
+        items.append(
+            f'<li><a href="versions/{e["id"]}/"><b>Version {e["number"]}: {e["title"]}</b></a>'
+            f' <span class="site-ver-src">· {e["made"]} · <a href="{repo}{e["source"]}">source</a></span>'
+            f'<br>{e["what"]}<br><span class="site-ver-fix"><b>Later corrected:</b> {e["corrected"]}</span></li>')
+    items.append(
+        f'<li><b>Version {cur["number"]}: {html.escape(cur["title"])}</b> <span class="site-ver-src">· {html.escape(cur["made"])} · this page</span>'
+        f'<br>{html.escape(cur["summary"])}</li>')
+    last = prev[-1]
+    return f"""<div class="bm">
+<section id="site-versions" class="site-versions">
+<h2>Previous versions</h2>
+<p>This is version {cur["number"]} of the explorer. The earlier versions are kept as they were, so the way the estimate developed can be traced, including errors that were later corrected. Their numbers are superseded. Each one links to the version before and after it, starting from <a href="versions/{prev[0]["id"]}/">version 1</a>; the one before this page is <a href="versions/{last["id"]}/">version {last["number"]}</a>.</p>
+<ol class="site-ver-list">
+{chr(10).join(items)}
+</ol>
+</section>
+</div>
+"""
+
+
 def main():
     page = (ROOT / "explorer/index.html").read_text(encoding="utf-8")
     for old, new in REPLACEMENTS:
@@ -128,7 +164,7 @@ def main():
                      if not line.startswith('<meta name="dash-one-writer"')
                      and not line.startswith('<meta name="dash-form"'))
     head = HEAD.replace("__DATASETS__", "[" + ", ".join(f"'{d}'" for d in DATASETS) + "]")
-    (ROOT / "index.html").write_text(head + body + FOOT, encoding="utf-8")
+    (ROOT / "index.html").write_text(head + body + versions_section() + FOOT, encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     print("wrote index.html and .nojekyll")
 
